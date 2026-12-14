@@ -14,11 +14,17 @@ router.get('/', function(req, res, next) {
 /*
  * GET /estilos/:estilo
  * Muestra las camisetas de un estilo en cuadrícula (HU2).
- * Lee el estilo de la URL y lo usa con getByEstilo().
+ * Calcula los colores que existen en ese estilo para el filtro (HU3).
+ * Si el estilo no existe, muestra la página de error 404 (HU9).
  */
 router.get('/estilos/:estilo', function(req, res, next) {
   const estilo = req.params.estilo;
   const camisetas = productos.getByEstilo(estilo);
+  if (camisetas.length === 0) {
+    res.status(404);
+    res.render('error', { message: 'Ese estilo no existe', error: { status: 404, stack: '' } });
+    return;
+  }
   const colores = new Set(camisetas.map(c => c.color));
   res.render('estilo', { camisetas, estilo, colores, titulo: 'Estilo ' + estilo });
 });
