@@ -1,0 +1,6 @@
+/* Utilidades generales */
+
+/* Oculta un elemento (la usa el filtro de color de app.js) */
+.oculto {
+    display: none;
+}

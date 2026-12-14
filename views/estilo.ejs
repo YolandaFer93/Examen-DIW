@@ -15,6 +15,18 @@
 
   <!-- Contenido principal: camisetas de un estilo en cuadrícula (HU2) -->
   <main class="principal">
+
+    <!-- Filtro por color: solo los colores que existen en este estilo (HU3) -->
+    <div class="filtro">
+      <label for="filtro-color">Color</label>
+      <select id="filtro-color">
+        <option value="">Todos</option>
+        <% colores.forEach(function(color) { %>
+          <option value="<%= color %>"><%= color %></option>
+        <% }) %>
+      </select>
+    </div>
+
     <%- include("partials/listado") %>
   </main>
 
