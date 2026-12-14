@@ -1,0 +1,12 @@
+/* Pie de página */
+.pie {
+    margin-top: 3rem;
+    padding: var(--espacio) 2rem;
+    background-color: var(--color_boton);
+    color: var(--color_boton_texto);
+    text-align: center;
+
+    p {
+        margin: 0;
+    }
+}

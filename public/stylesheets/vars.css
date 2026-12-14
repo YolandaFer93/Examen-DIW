@@ -1,0 +1,16 @@
+/* Variables globales: solo escala de grises (el color lo ponen las fotos) */
+:root {
+    --color_fondo: #f5f5f5;
+    --color_fondo_tarjeta: #ffffff;
+    --color_texto: #222222;
+    --color_texto_suave: #666666;
+    --color_borde: #cccccc;
+    --color_boton: #333333;
+    --color_boton_texto: #ffffff;
+    --color_boton_hover: #555555;
+
+    --ancho_pagina: 1200px;
+    --tipo_fuente: system-ui, sans-serif;
+    --radio: 6px;
+    --espacio: 1rem;
+}

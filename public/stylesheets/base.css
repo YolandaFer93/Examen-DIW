@@ -1,4 +1,59 @@
-/* Utilidades generales */
+/* Estilos base: fondo, tipografía, enlaces, botones y contenedor principal */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--tipo_fuente);
+    background-color: var(--color_fondo);
+    color: var(--color_texto);
+    line-height: 1.5;
+}
+
+/* Imágenes: nunca más anchas que su contenedor */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Enlaces en gris, sin el azul por defecto */
+a {
+    color: var(--color_texto);
+
+    &:hover {
+        color: var(--color_texto_suave);
+    }
+}
+
+/* Contenedor principal centrado y con ancho máximo */
+.principal {
+    max-width: var(--ancho_pagina);
+    margin: 0 auto;
+    padding: var(--espacio);
+}
+
+/* Botones en gris oscuro */
+button {
+    background-color: var(--color_boton);
+    color: var(--color_boton_texto);
+    border: none;
+    border-radius: var(--radio);
+    padding: 0.6rem 1.2rem;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--color_boton_hover);
+    }
+}
+
+/* Enlace de "volver" */
+.volver {
+    display: inline-block;
+    margin-top: var(--espacio);
+}
 
 /* Oculta un elemento (la usa el filtro de color de app.js) */
 .oculto {

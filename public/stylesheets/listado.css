@@ -1,0 +1,61 @@
+/* Listado de camisetas: cuadrícula con grid (HU2) */
+.listado {
+    h2 {
+        text-transform: capitalize;
+    }
+}
+
+.cuadricula {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Tarjeta de una camiseta */
+.tarjeta {
+    background-color: var(--color_fondo_tarjeta);
+    border: 1px solid var(--color_borde);
+    border-radius: var(--radio);
+    overflow: hidden;
+    transition: transform 0.2s;
+
+    &:hover {
+        transform: translateY(-4px);
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    figure {
+        margin: 0;
+    }
+
+    figcaption {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.8rem;
+    }
+}
+
+.tarjeta-precio {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Filtro por color (HU3) */
+.filtro {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: var(--espacio);
+
+    select {
+        padding: 0.4rem;
+        border: 1px solid var(--color_borde);
+        border-radius: var(--radio);
+        font: inherit;
+        text-transform: capitalize;
+    }
+}

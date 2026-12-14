@@ -45,3 +45,43 @@
         flex: 1 1 300px;
     }
 }
+/* Detalles de los datos de la ficha (HU4) */
+.datos {
+    h2 {
+        margin-top: 0;
+    }
+
+    .precio {
+        font-size: 1.6rem;
+        font-weight: bold;
+        margin: 0.5rem 0;
+    }
+
+    .caracteristicas {
+        list-style: none;
+        padding: 0;
+        color: var(--color_texto_suave);
+        text-transform: capitalize;
+    }
+
+    .descripcion {
+        border-top: 1px solid var(--color_borde);
+        padding-top: var(--espacio);
+    }
+}
+
+/* Etiqueta "En oferta" en gris oscuro */
+.etiqueta-oferta {
+    display: inline-block;
+    margin: 0;
+    padding: 0.2rem 0.6rem;
+    background-color: var(--color_boton);
+    color: var(--color_boton_texto);
+    border-radius: var(--radio);
+    font-size: 0.85rem;
+}
+
+/* Formulario de eliminar separado del enlace (HU13) */
+#form-eliminar {
+    margin-top: var(--espacio);
+}

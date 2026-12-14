@@ -1,0 +1,39 @@
+/* Cabecera: nombre de la tienda y menú en horizontal con flex */
+.cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio);
+    padding: var(--espacio) 2rem;
+    background-color: var(--color_boton);
+    color: var(--color_boton_texto);
+
+    h1 {
+        margin: 0;
+        font-size: 1.5rem;
+    }
+}
+
+/* Menú: lista de enlaces en fila */
+.menu {
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    a {
+        color: var(--color_boton_texto);
+        text-decoration: none;
+        text-transform: capitalize;
+
+        &:hover {
+            text-decoration: underline;
+            color: var(--color_boton_texto);
+        }
+    }
+}
