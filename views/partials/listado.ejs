@@ -1,0 +1,11 @@
+<!-- Listado: cuadrícula de camisetas (inicio y páginas de estilo) -->
+<section class="listado">
+    <h2><%= titulo %></h2>
+  
+    <!-- Una tarjeta por cada camiseta recibida desde la ruta -->
+    <div class="cuadricula">
+      <% camisetas.forEach(c => { %>
+        <%- include("tarjeta", { c }) %>
+      <% }) %>
+    </div>
+  </section>

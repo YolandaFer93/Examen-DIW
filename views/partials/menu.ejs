@@ -1,0 +1,20 @@
+<!-- Menú: inicio, un enlace por estilo, sobre nosotros y login/logout -->
+<nav class="menu">
+    <ul>
+      <li><a href="/">Inicio</a></li>
+  
+      <!-- Un enlace por cada estilo del catálogo (vienen de app.js) -->
+      <% estilos.forEach(function(estilo) { %>
+        <li><a href="/estilos/<%= estilo %>"><%= estilo %></a></li>
+      <% }) %>
+  
+      <li><a href="/nosotros">Sobre nosotros</a></li>
+  
+      <!-- Si el admin ha iniciado sesión, se muestra "Cerrar sesión" -->
+      <% if (session && session.logged) { %>
+        <li><a href="/logout">Cerrar sesión</a></li>
+      <% } else { %>
+        <li><a href="/login">Login</a></li>
+      <% } %>
+    </ul>
+  </nav>

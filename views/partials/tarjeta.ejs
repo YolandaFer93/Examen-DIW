@@ -1,0 +1,12 @@
+<!-- Tarjeta: foto, nombre y precio de una camiseta -->
+<article class="tarjeta" data-color="<%= c.color %>">
+    <a href="/camisetas/<%= c.id %>">
+      <figure>
+        <img src="<%= c.imagenes[0] %>" alt="<%= c.nombre %>">
+        <figcaption>
+          <span class="tarjeta-nombre"><%= c.nombre %></span>
+          <span class="tarjeta-precio"><%= c.precio %> €</span>
+        </figcaption>
+      </figure>
+    </a>
+  </article>
