@@ -10,5 +10,14 @@ router.get('/', function(req, res, next) {
   const camisetas = productos.getAll().filter(c => c.oferta);
   res.render('index', { camisetas, titulo: 'Camisetas en oferta' });
 });
-
+/*
+ * GET /estilos/:estilo
+ * Muestra las camisetas de un estilo en cuadrícula (HU2).
+ * Lee el estilo de la URL y lo usa con getByEstilo().
+ */
+router.get('/estilos/:estilo', function(req, res, next) {
+  const estilo = req.params.estilo;
+  const camisetas = productos.getByEstilo(estilo);
+  res.render('estilo', { camisetas, estilo, titulo: 'Estilo ' + estilo });
+});
 module.exports = router;
