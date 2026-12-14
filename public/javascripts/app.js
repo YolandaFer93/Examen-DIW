@@ -42,3 +42,13 @@ miniaturas.forEach(miniatura => {
         miniatura.classList.add("activa");
     });
 });
+
+/*
+ * Evita el borrado accidental de camisetas desde la ficha (HU13).
+ * Al enviar el formulario #form-eliminar, pide confirmación al administrador.
+ * Si cancela, se impide el envío del formulario con ev.preventDefault().
+ */
+document.querySelector("#form-eliminar")?.addEventListener("submit", (ev) => {
+    const confirmacion = confirm("¿Seguro que quieres eliminar esta camiseta?");
+    if (!confirmacion) ev.preventDefault();
+});

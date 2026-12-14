@@ -47,6 +47,14 @@
 
         <!-- Enlace al listado de su estilo (HU7) -->
         <a class="volver" href="/estilos/<%= camiseta.estilo %>">← Ver más camisetas <%= camiseta.estilo %></a>
+
+        
+        <!-- Botón eliminar: solo visible si el administrador ha iniciado sesión (HU13) -->
+        <% if (session && session.logged) { %>
+          <form id="form-eliminar" action="/camisetas/<%= camiseta.id %>/eliminar" method="POST">
+            <button type="submit" class="boton-eliminar">Eliminar camiseta</button>
+          </form>
+        <% } %>
       </section>
 
     </article>

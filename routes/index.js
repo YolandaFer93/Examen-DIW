@@ -88,4 +88,15 @@ router.get('/logout', function(req, res, next) {
   });
 });
 
+/*
+ * POST /camisetas/:id/eliminar
+ * Elimina una camiseta del catálogo y vuelve al inicio (HU13, HU14).
+ * Protegida por el middleware Auth: solo un administrador con sesión
+ * iniciada puede usarla, aunque otra persona conozca la dirección (HU15).
+ */
+router.post('/camisetas/:id/eliminar', Auth, function(req, res, next) {
+  productos.remove(req.params.id);
+  res.redirect('/');
+});
+
 module.exports = router;
