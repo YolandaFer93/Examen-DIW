@@ -21,3 +21,24 @@ filtroColor?.addEventListener("change", () => {
         }
     });
 });
+
+/*
+ * Galería de la ficha: cambia la imagen principal al pulsar una miniatura (HU6).
+ *
+ * 1. Se busca la imagen principal (#imagen-principal) y todas las miniaturas (.miniatura).
+ * 2. A cada miniatura se le añade un evento 'click'.
+ * 3. Al pulsarla, se copia su src y su alt a la imagen principal.
+ * 4. Se marca la miniatura pulsada con la clase "activa" y se quita de las demás.
+ * No se recarga la página: solo se cambia el DOM.
+ */
+const imagenPrincipal = document.querySelector("#imagen-principal");
+const miniaturas = document.querySelectorAll(".miniatura");
+
+miniaturas.forEach(miniatura => {
+    miniatura.addEventListener("click", () => {
+        imagenPrincipal.src = miniatura.src;
+        imagenPrincipal.alt = miniatura.alt;
+        miniaturas.forEach(m => m.classList.remove("activa"));
+        miniatura.classList.add("activa");
+    });
+});

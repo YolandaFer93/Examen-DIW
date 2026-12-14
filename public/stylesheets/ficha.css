@@ -1,0 +1,47 @@
+/* Ficha de la camiseta: galería e información */
+
+.ficha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+
+    /* Galería: imagen grande y miniaturas debajo */
+    .galeria {
+        flex: 1 1 300px;
+
+        #imagen-principal {
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #ccc;
+        }
+    }
+
+    .miniaturas {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .miniatura {
+        width: 80px;
+        height: 80px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        opacity: 0.7;
+
+        &:hover {
+            opacity: 1;
+        }
+
+        /* Miniatura seleccionada (la marca app.js) */
+        &.activa {
+            border-color: #333;
+            opacity: 1;
+        }
+    }
+
+    /* Datos: nombre, precio, descripción... */
+    .datos {
+        flex: 1 1 300px;
+    }
+}

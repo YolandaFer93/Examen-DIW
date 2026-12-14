@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= camiseta.nombre %> · Tienda de camisetas</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+
+  <!-- Cabecera común con el menú -->
+  <%- include("partials/header") %>
+
+  <!-- Ficha: galería a la izquierda y datos a la derecha -->
+  <main class="principal">
+    <article class="ficha">
+
+      <!-- Galería: imagen principal y miniaturas (HU6) -->
+      <section class="galeria">
+        <img id="imagen-principal" src="<%= camiseta.imagenes[0] %>" alt="<%= camiseta.nombre %>">
+        <div class="miniaturas">
+          <% camiseta.imagenes.forEach(function(imagen, i) { %>
+            <img class="miniatura" src="<%= imagen %>" alt="<%= camiseta.nombre %>, vista <%= i + 1 %>">
+          <% }) %>
+        </div>
+      </section>
+
+      <!-- Datos de la camiseta (HU4) -->
+      <section class="datos">
+        <h2><%= camiseta.nombre %></h2>
+        <% if (camiseta.oferta) { %>
+          <p class="etiqueta-oferta">En oferta</p>
+        <% } %>
+        <p class="precio"><%= camiseta.precio %> €</p>
+        <ul class="caracteristicas">
+          <li>Talla: <%= camiseta.talla %></li>
+          <li>Color: <%= camiseta.color %></li>
+          <li>Estilo: <%= camiseta.estilo %></li>
+        </ul>
+
+        <!-- Descripción con formato: viene en HTML, por eso se pinta sin escapar (HU5) -->
+        <div class="descripcion">
+          <%- camiseta.descripcion %>
+        </div>
+
+        <!-- Enlace al listado de su estilo (HU7) -->
+        <a class="volver" href="/estilos/<%= camiseta.estilo %>">← Ver más camisetas <%= camiseta.estilo %></a>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- Pie común -->
+  <%- include("partials/footer") %>
+
+  <script src="/javascripts/app.js"></script>
+</body>
+
+</html>
