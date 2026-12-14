@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<%
+    const listaErrores = (typeof errores !== "undefined" && errores) ? errores : [];
+%>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login · Tienda de camisetas</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+
+  <!-- Cabecera común con el menú -->
+  <%- include("partials/header") %>
+
+  <!-- Formulario de inicio de sesión del administrador (HU10) -->
+  <main class="principal">
+    <section class="login">
+      <h2>Iniciar sesión</h2>
+
+      <form action="/login" method="POST" class="formulario">
+        <div>
+          <label for="user">Usuario</label>
+          <input type="text" id="user" name="user" required>
+        </div>
+        <div>
+          <label for="pass">Contraseña</label>
+          <input type="password" id="pass" name="pass" required>
+        </div>
+        <div>
+          <button type="submit">Entrar</button>
+        </div>
+      </form>
+
+      <!-- Errores de login: solo aparecen si las credenciales fallan (HU11) -->
+      <% if (listaErrores.length > 0) { %>
+        <ul class="errores">
+          <% listaErrores.forEach(error => { %>
+            <li><%= error %></li>
+          <% }) %>
+        </ul>
+      <% } %>
+
+      <a class="volver" href="/">← Volver al inicio</a>
+    </section>
+  </main>
+
+  <!-- Pie común -->
+  <%- include("partials/footer") %>
+
+  <script src="/javascripts/app.js"></script>
+</body>
+
+</html>

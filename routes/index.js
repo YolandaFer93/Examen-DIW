@@ -1,5 +1,6 @@
 var express = require('express');
 var productos = require('../data/jsonStoreSyncCamisetas.js');
+var Auth = require('../middleware/auth');
 var router = express.Router();
 
 /*
@@ -51,6 +52,40 @@ router.get('/camisetas/:id', function(req, res, next) {
  */
 router.get('/nosotros', function(req, res, next) {
   res.render('nosotros');
+});
+
+/*
+ * GET /login
+ * Muestra el formulario de inicio de sesión (HU10).
+ */
+router.get('/login', function(req, res, next) {
+  res.render('login');
+});
+
+/*
+ * POST /login
+ * Procesa el inicio de sesión. Si las credenciales son correctas,
+ * marca la sesión como iniciada y vuelve al inicio (HU10).
+ * Si fallan, vuelve a mostrar el formulario con un mensaje de error (HU11).
+ */
+router.post('/login', function(req, res, next) {
+  if (productos.validarUsuario(req.body.user, req.body.pass)) {
+    req.session.logged = true;
+    req.session.user = { name: req.body.user, role: 'admin' };
+    res.redirect('/');
+  } else {
+    res.render('login', { errores: ['Usuario o contraseña incorrectos'] });
+  }
+});
+
+/*
+ * GET /logout
+ * Cierra la sesión destruyendo req.session y vuelve al inicio (HU12).
+ */
+router.get('/logout', function(req, res, next) {
+  req.session.destroy(function() {
+    res.redirect('/');
+  });
 });
 
 module.exports = router;

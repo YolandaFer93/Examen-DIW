@@ -103,10 +103,21 @@ function remove(id) {
     return leer().filter((item) => item.estilo === estilo);
   }
 
-  // Todas las camisetas de un color concreto
-  function getByColor(color) {
+   // Todas las camisetas de un color concreto
+   function getByColor(color) {
     return leer().filter((item) => item.color === color);
   }
+
+/*
+ * Credenciales del administrador (usuario fijo para el entorno de aprendizaje).
+ * En un proyecto real irían en una base de datos y con la contraseña cifrada.
+ */
+const ADMIN = { user: 'admin', pass: 'admin' };
+
+// Comprueba si el usuario y la contraseña son los del administrador (HU10)
+function validarUsuario(user, pass) {
+    return user === ADMIN.user && pass === ADMIN.pass;
+}
 
 module.exports = {
     getAll,
@@ -117,7 +128,8 @@ module.exports = {
     update,
     remove,
     getByEstilo,
-    getByColor
+    getByColor,
+    validarUsuario
 };
 
 /* ---------- Ejemplos de uso ----------
