@@ -38,4 +38,13 @@ router.get('/camisetas/:id', function(req, res, next) {
     res.render('error', { message: 'Esa camiseta no existe', error: { status: 404, stack: '' } });
   }
 });
+
+/*
+ * GET /nosotros
+ * Página "Sobre nosotros" con información de la marca (HU8).
+ */
+router.get('/nosotros', function(req, res, next) {
+  res.render('nosotros');
+});
+
 module.exports = router;
